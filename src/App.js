@@ -13,6 +13,12 @@ export default function Board() {
       // For now, it alternates between placing 'X' and 'O' in the clicked square
       // This is an inner function which has access to the Board's state via closures
       function handleClick(i) {
+
+            if (squares[i]) {
+                  console.log("Square already filled!");
+                  return; // Ignore click if square is already filled
+            }
+
             const nextSquares = squares.slice();
 
             if (xIsNext) {
@@ -22,7 +28,9 @@ export default function Board() {
             }
 
             setSquares(nextSquares);
+            console.log("Square " + i + " clicked.");
             setXIsNext(!xIsNext);
+             
       }
 
   return (
