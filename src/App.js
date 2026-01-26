@@ -6,15 +6,23 @@ export function Square({ value, onSquareClick }) {
 }
 
 export default function Board() {
+      const [xIsNext, setXIsNext] = useState(true);
       const [squares, setSquares] = useState(Array(9).fill(null));
 
       // This function handles a click on a square
-      // For now, it always sets the first square to 'X'
+      // For now, it alternates between placing 'X' and 'O' in the clicked square
       // This is an inner function which has access to the Board's state via closures
       function handleClick(i) {
             const nextSquares = squares.slice();
-            nextSquares[i] = 'X';
+
+            if (xIsNext) {
+                   nextSquares[i] = 'X'; 
+            } else {
+                   nextSquares[i] = 'O'; 
+            }
+
             setSquares(nextSquares);
+            setXIsNext(!xIsNext);
       }
 
   return (
