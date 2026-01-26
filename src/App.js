@@ -20,24 +20,22 @@ export default function Board() {
   return (
     <>
     <div className="board-row">
-      {/* passing handleClick function as a prop rather than executing it.
-      Note the lack of parentheses and arguments.
-      Calling the function would result in invoking it immediately and infinite loop! */}
-          <Square value={squares[0]} onSquareClick={handleClick} />
-          <Square value={squares[1]} onSquareClick={handleClick} />
-          <Square value={squares[2]} onSquareClick={handleClick} />
+      {/* Replaces with arrow function to enable calling of handleClick after user actually clicks */}
+          <Square value={squares[0]} onSquareClick={() => handleClick(0)} />
+          <Square value={squares[1]} onSquareClick={() => handleClick(1)} />
+          <Square value={squares[2]} onSquareClick={() => handleClick(2)} />
     </div>
 
     <div className="board-row">
-          <Square value={squares[3]} onSquareClick={handleClick} />
-          <Square value={squares[4]} onSquareClick={handleClick} />
-          <Square value={squares[5]} onSquareClick={handleClick} />
+          <Square value={squares[3]} onSquareClick={() => handleClick(3)} />
+          <Square value={squares[4]} onSquareClick={() => handleClick(4)} />
+          <Square value={squares[5]} onSquareClick={() => handleClick(5)} />
     </div>
 
     <div className="board-row">
-          <Square value={squares[6]} onSquareClick={handleClick} />
-          <Square value={squares[7]} onSquareClick={handleClick} />
-          <Square value={squares[8]} onSquareClick={handleClick} />
+          <Square value={squares[6]} onSquareClick={() => handleClick(6)} />
+          <Square value={squares[7]} onSquareClick={() => handleClick(7)} />
+          <Square value={squares[8]} onSquareClick={() => handleClick(8)} />
     </div>
     </>
   );
