@@ -1,9 +1,19 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
-import { Square, default as Board } from './App';
+import { default as Game, Square, Board } from './App';
 
 
-describe('Square Component - React Testing Library Approach', () => {
+describe('Game Component', () => {
+  describe('Rendering', () => {
+    it('renders the game component', () => {
+      // render(<Game value={true} onPlay={() => {}}  />);
+        render(<Game value={true} />);
+      screen.debug();  
+     });
+  });
+});
+
+describe('Square Component', () => {
   describe('Rendering', () => {
     it('renders a button element', () => {
         render(<Square value="X" onSquareClick={() => {}} />);
