@@ -27,9 +27,7 @@ export function Square({ value, onSquareClick }) {
 );
 }
 
-export function Board() {
-      const [xIsNext, setXIsNext] = useState(true);
-      const [squares, setSquares] = useState(Array(9).fill(null));
+export function Board({ xIsNext, squares, onPlay }) {
       const winner = calculateWinner(squares);
       let status;
       if (winner) {
@@ -56,9 +54,8 @@ export function Board() {
                    nextSquares[i] = 'O'; 
             }
 
-            setSquares(nextSquares);
+            onPlay(nextSquares);
             console.log("Square " + i + " clicked.");
-            setXIsNext(!xIsNext);
              
       }
 
