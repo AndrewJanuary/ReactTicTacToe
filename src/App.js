@@ -8,6 +8,13 @@ export function Square({ value, onSquareClick }) {
 export default function Board() {
       const [xIsNext, setXIsNext] = useState(true);
       const [squares, setSquares] = useState(Array(9).fill(null));
+      const winner = calculateWinner(squares);
+      let status;
+      if (winner) {
+            status = "Winner: " + winner;
+      } else {
+            status = "Next player: " + (xIsNext ? "X" : "O");
+      }
 
       // This function handles a click on a square
       // For now, it alternates between placing 'X' and 'O' in the clicked square
@@ -35,6 +42,7 @@ export default function Board() {
 
   return (
     <>
+    <div className="status">{status}</div>
     <div className="board-row">
       {/* Replaces with arrow function to enable calling of handleClick after user actually clicks */}
           <Square value={squares[0]} onSquareClick={() => handleClick(0)} />
