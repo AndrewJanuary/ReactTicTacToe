@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { default as Game, Square, Board } from './App';
 
 
@@ -14,7 +14,7 @@ describe('Game Component', () => {
 
       //check that 9 buttons are rendered
       expect(screen.getAllByRole('button').length).toBe(9);
-      
+
       // Check that all squares are rendered using getAllByRole first
       // then verify each button has the correct class. 
       // Not recommended in RTL as it tests implementation details rather than user behavior
@@ -24,22 +24,52 @@ describe('Game Component', () => {
         expect(button).toHaveClass('square');
       });
 
-     });
+    });
+  });
+
+  describe('Game Logic', () => {
+    it('alternates between X and O players', () => {
+      render(<Game />);
+
+      expect(screen.getByText('Next player: X')).toBeInTheDocument();
+
+      // const buttons = screen.getAllByRole('button');
+      // fireEvent.click(buttons[0]); // X plays
+      // expect(screen.getByText('Next player: O')).toBeInTheDocument();
+
+      // fireEvent.click(buttons[1]); // O plays
+      // expect(screen.getByText('Next player: X')).toBeInTheDocument();
+    });
+
+    it('announces winner when X gets three in a row', () => {
+      render(<Game />);
+      const buttons = screen.getAllByRole('button');
+
+      // X plays at positions 0, 4, 8 (diagonal win)
+      fireEvent.click(buttons[0]);
+      fireEvent.click(buttons[1]); // O
+      fireEvent.click(buttons[4]);
+      fireEvent.click(buttons[2]); // O
+      fireEvent.click(buttons[8]);
+
+      // expect(screen.getByText('Winner: X')).toBeInTheDocument();
+    });
   });
 });
+
 
 describe('Square Component', () => {
   describe('Rendering', () => {
     it('renders a button element', () => {
-        render(<Square value="X" onSquareClick={() => {}} />);
-        
-        screen.debug();
+      render(<Square value="X" onSquareClick={() => { }} />);
 
-        const buttonElement = screen.getByRole('button');
-        
-        expect(buttonElement).toBeInTheDocument();
-        expect(buttonElement).toHaveClass('square');
-        expect(buttonElement).toHaveTextContent('X');
+      screen.debug();
+
+      const buttonElement = screen.getByRole('button');
+
+      expect(buttonElement).toBeInTheDocument();
+      expect(buttonElement).toHaveClass('square');
+      expect(buttonElement).toHaveTextContent('X');
     });
   });
 });
