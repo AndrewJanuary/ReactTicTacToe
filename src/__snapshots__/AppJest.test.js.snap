@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Board Component - Jest Approach Initial Rendering snapshot matches initial board state 1`] = `null`;
+
+exports[`Square Component - Jest Approach Rendering snapshot matches for O value 1`] = `null`;
+
+exports[`Square Component - Jest Approach Rendering snapshot matches for X value 1`] = `null`;
+
+exports[`Square Component - Jest Approach Rendering snapshot matches for empty square 1`] = `null`;
