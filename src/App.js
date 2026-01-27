@@ -6,11 +6,13 @@ export default function game() {
       const currentSquares = history[history.length - 1];
   
       console.log("Game started!");
+
+      function handlePlay(nextSquares) {}
   
   return (
       <div className="game">
             <div className="game-board">
-                  <Board />
+                  <Board xIsNext={xIsNext} squares={currentSquares} onPlay={handlePlay} />
             </div>
             <div className="game-info">
                   <div>{/* status */}</div>
