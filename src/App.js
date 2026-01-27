@@ -1,7 +1,12 @@
 import { useState } from "react";
 
 export default function game() {
-  console.log("Game started!");
+      const [xIsNext, setXIsNext] = useState(true);
+      const [history, setHistory] = useState([Array(9).fill(null)]);
+      const currentSquares = history[history.length - 1];
+  
+      console.log("Game started!");
+  
   return (
       <div className="game">
             <div className="game-board">
