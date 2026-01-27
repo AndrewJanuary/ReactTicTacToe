@@ -14,9 +14,9 @@ export default function Board() {
       // This is an inner function which has access to the Board's state via closures
       function handleClick(i) {
 
-            if (squares[i]) {
-                  console.log("Square already filled!");
-                  return; // Ignore click if square is already filled
+            if (squares[i] || calculateWinner(squares)) {
+                  // console.log("Square already filled!");
+                  return;
             }
 
             const nextSquares = squares.slice();
