@@ -5,24 +5,16 @@ import { default as Game, Square, Board } from './App';
 
 describe('Game Component', () => {
   describe('Rendering', () => {
-    it('renders the game component', () => {
+    it('renders the game component initial state', () => {
       render(<Game />);
       screen.debug();
 
       //check that the game board info section is rendered
       expect(screen.getByText('Next player: X')).toBeInTheDocument();
+      expect(screen.getByText('Go to game start')).toBeInTheDocument();
 
-      //check that 9 buttons are rendered
-      expect(screen.getAllByRole('button').length).toBe(9);
-
-      // Check that all squares are rendered using getAllByRole first
-      // then verify each button has the correct class. 
-      // Not recommended in RTL as it tests implementation details rather than user behavior
-      const buttons = screen.getAllByRole('button');
-      expect(buttons.length).toBe(9);
-      buttons.forEach(button => {
-        expect(button).toHaveClass('square');
-      });
+      //check that 10 buttons are rendered - 9 squares + 1 for game start
+      expect(screen.getAllByRole('button').length).toBe(10);
 
     });
   });
@@ -65,6 +57,9 @@ describe('Board Component', () => {
         const buttons = screen.getAllByRole('button');
         expect(buttons.length).toBe(9);
 
+      // Check that all squares are rendered using getAllByRole first
+      // then verify each button has the correct class. 
+      // Not recommended in RTL as it tests implementation details rather than user behavior
         buttons.forEach(button => {
           expect(button).toHaveClass('square');
           expect(button).toHaveTextContent('');

@@ -50,7 +50,7 @@ export default function Game() {
 }
 
 export function Square({ value, onSquareClick }) {
-      return (<button className="square" onClick={onSquareClick}>{value} </button>
+      return (<button className="square" data-testid="square" onClick={onSquareClick}>{value} </button>
       );
 }
 
