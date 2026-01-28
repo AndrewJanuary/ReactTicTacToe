@@ -28,17 +28,17 @@ describe('Game Component', () => {
   });
 
   describe('Game Logic', () => {
-    it('alternates between X and O players', () => {
+    it('alternates between X and O players on click', () => {
       render(<Game />);
 
       expect(screen.getByText('Next player: X')).toBeInTheDocument();
 
-      // const buttons = screen.getAllByRole('button');
-      // fireEvent.click(buttons[0]); // X plays
-      // expect(screen.getByText('Next player: O')).toBeInTheDocument();
+      const buttons = screen.getAllByRole('button');
+      fireEvent.click(buttons[0]); // X plays
+      expect(screen.getByText('Next player: O')).toBeInTheDocument();
 
-      // fireEvent.click(buttons[1]); // O plays
-      // expect(screen.getByText('Next player: X')).toBeInTheDocument();
+      fireEvent.click(buttons[1]); // O plays
+      expect(screen.getByText('Next player: X')).toBeInTheDocument();
     });
 
     it('announces winner when X gets three in a row', () => {
@@ -52,7 +52,7 @@ describe('Game Component', () => {
       fireEvent.click(buttons[2]); // O
       fireEvent.click(buttons[8]);
 
-      // expect(screen.getByText('Winner: X')).toBeInTheDocument();
+      expect(screen.getByText('Winner: X')).toBeInTheDocument();
     });
   });
 });
