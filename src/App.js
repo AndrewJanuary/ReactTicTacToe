@@ -36,6 +36,9 @@ export default function Game() {
 
       return (
             <div className="game">
+                  {/* <div className="player-input">
+                        <PlayerInput />
+                  </div> */}
                   <div className="game-board">
                         <Board xIsNext={xIsNext} squares={currentSquares} onPlay={handlePlay} />
                   </div>
@@ -50,6 +53,17 @@ export function Square({ value, onSquareClick }) {
       return (<button className="square" onClick={onSquareClick}>{value} </button>
       );
 }
+
+// export function PlayerInput(){
+//       return (
+//             <div>
+//                   <label>
+//                         Input Player Name:
+//                         <input type="text" name="name" />
+//                   </label>
+//             </div>
+//       );
+// }
 
 export function Board({ xIsNext, squares, onPlay }) {
       const winner = calculateWinner(squares);
