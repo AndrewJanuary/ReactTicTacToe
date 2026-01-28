@@ -57,13 +57,27 @@ describe('Game Component', () => {
   });
 });
 
+describe('Board Component', () => {
+  describe('Rendering', () => {
+    it('renders 9 empty squares as the initial state', () => {
+      render(<Board xIsNext={true} squares={Array(9).fill(null)} onPlay={() => {}} />);
+
+        const buttons = screen.getAllByRole('button');
+        expect(buttons.length).toBe(9);
+
+        buttons.forEach(button => {
+          expect(button).toHaveClass('square');
+          expect(button).toHaveTextContent('');
+      });
+    });
+  });
+});
+
 
 describe('Square Component', () => {
   describe('Rendering', () => {
-    it('renders a button element', () => {
+    it('renders a button element with an X value', () => {
       render(<Square value="X" onSquareClick={() => { }} />);
-
-      screen.debug();
 
       const buttonElement = screen.getByRole('button');
 
