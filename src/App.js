@@ -7,7 +7,11 @@ export default function Game() {
   
       console.log("Game started!");
 
-      function handlePlay(nextSquares) {}
+      function handlePlay(nextSquares) {
+            // Creates array of all previous moves plus the new move
+            setHistory([...history, nextSquares]);
+            setXIsNext(!xIsNext);
+      }
   
   return (
       <div className="game">
