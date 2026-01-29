@@ -9,6 +9,7 @@
     "eject": "react-scripts eject"
   },
   "dependencies": {
+    "@axe-core/playwright": "^4.11.0",
     "react": "19.2.1",
     "react-dom": "19.2.1",
     "react-scripts": "^5.0.0"

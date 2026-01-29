@@ -50,7 +50,7 @@ export default function Game() {
 }
 
 export function Square({ value, onSquareClick }) {
-      return (<button className="square" data-testid="square" onClick={onSquareClick}>{value} </button>
+      return (<button className="square" data-testid="square" aria-label='square' onClick={onSquareClick}>{value} </button>
       );
 }
 
@@ -100,20 +100,20 @@ export function Board({ xIsNext, squares, onPlay }) {
       return (
             <>
                   <div className="status">{status}</div>
-                  <div className="board-row">
+                  <div className="board-row" data-testid="board-row" aria-label='board-row'>
                         {/* Replaces with arrow function to enable calling of handleClick after user actually clicks */}
                         <Square value={squares[0]} onSquareClick={() => handleClick(0)} />
                         <Square value={squares[1]} onSquareClick={() => handleClick(1)} />
                         <Square value={squares[2]} onSquareClick={() => handleClick(2)} />
                   </div>
 
-                  <div className="board-row">
+                  <div className="board-row" data-testid="board-row" aria-label='board-row'>
                         <Square value={squares[3]} onSquareClick={() => handleClick(3)} />
                         <Square value={squares[4]} onSquareClick={() => handleClick(4)} />
                         <Square value={squares[5]} onSquareClick={() => handleClick(5)} />
                   </div>
 
-                  <div className="board-row">
+                  <div className="board-row" data-testid="board-row" aria-label='board-row'>
                         <Square value={squares[6]} onSquareClick={() => handleClick(6)} />
                         <Square value={squares[7]} onSquareClick={() => handleClick(7)} />
                         <Square value={squares[8]} onSquareClick={() => handleClick(8)} />

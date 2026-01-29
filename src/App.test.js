@@ -7,7 +7,7 @@ describe('Game Component', () => {
   describe('Rendering', () => {
     it('renders the game component initial state', () => {
       render(<Game />);
-      screen.debug();
+      // screen.debug();
 
       //check that the game board info section is rendered
       expect(screen.getByText('Next player: X')).toBeInTheDocument();
