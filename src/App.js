@@ -63,8 +63,8 @@ export function Square({ value, onSquareClick }) {
 }
 
 export function PlayerInput({players, onPlayerNameSubmit}) {
-      // const [playerX, setPlayerX] = useState(players.X) ;
-      // const [playerO, setPlayerO] = useState(players.O) ;
+      const [playerX, setPlayerX] = useState("Test Player X"); ;
+      const [playerO, setPlayerO] = useState("Test Player O"); ;
 
       function handleSubmit() {
             onPlayerNameSubmit({ X: playerX, O: playerO });
@@ -76,14 +76,14 @@ export function PlayerInput({players, onPlayerNameSubmit}) {
                   <label>
                         Player X Name:
                         {/* <input type="text" value={playerX} onChange={e => setPlayerX(e.target.value)} /> */}
-                        <input type="text" value={"Test"} />
+                        <input type="text" value={playerX} />
                   </label>
             </div>
              <div>
                   <label>
                         Player OName:
                         {/* <input type="text" value={playerO} onChange={e => setPlayerO(e.target.value)} /> */}
-                        <input type="text" value={"Test"} />
+                        <input type="text" value={playerO} />
                   </label>
                   
             </div>
