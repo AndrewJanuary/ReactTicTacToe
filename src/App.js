@@ -62,9 +62,12 @@ export function Square({ value, onSquareClick }) {
       );
 }
 
-export function PlayerInput({players, onPlayerNameSubmit}) {
-      const [playerX, setPlayerX] = useState("Test Player X"); ;
-      const [playerO, setPlayerO] = useState("Test Player O"); ;
+export function PlayerInput() {
+      const [isEditing, setIsEditing] = useState(false);
+      const [playerX, setPlayerX] = useState("Player X"); ;
+      const [playerO, setPlayerO] = useState("Player O"); ;
+
+       console.log("Player names submitted: ", {playerX}, {playerO});
 
       function handleSubmit() {
             onPlayerNameSubmit({ X: playerX, O: playerO });
@@ -72,28 +75,36 @@ export function PlayerInput({players, onPlayerNameSubmit}) {
 
       return (
             <>
+            <form onSubmit={e => { e.preventDefault(); setIsEditing(!isEditing); }}>
             <div>
                   <label>
-                        Player X Name:
-                        {/* <input type="text" value={playerX} onChange={e => setPlayerX(e.target.value)} /> */}
-                        <input type="text" value={playerX} />
+                         X :
+                        {isEditing ? (
+                              <input type="text" value={playerX} onChange={e => setPlayerX(e.target.value)} />
+                        ) : (
+                              <span>{playerX}</span>
+                        )}
+                       
                   </label>
             </div>
              <div>
                   <label>
-                        Player OName:
-                        {/* <input type="text" value={playerO} onChange={e => setPlayerO(e.target.value)} /> */}
-                        <input type="text" value={playerO} />
+                         O : 
+                        {isEditing ? (
+                              <input type="text" value={playerO} onChange={e => setPlayerO(e.target.value)} />
+                        ) : (
+                              <span>{playerO}</span>
+                        )}
                   </label>
                   
             </div>
-            <button onClick={handleSubmit}>Submit Names</button>
-            </>
-            
-      );
+            <button type="submit" onClick={() => { setPlayerX(playerX); setPlayerO(playerO); }}> {isEditing ? 'Save ' : 'Edit '}Player Names</button>
+            </form>
+            </>         
+      );      
 }
 
-export function Board({ xIsNext, squares, onPlay }) {
+export function Board({ xIsNext, squares, onPlay, playerO }) {
       const winner = calculateWinner(squares);
       let status;
       if (winner) {
