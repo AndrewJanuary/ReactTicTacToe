@@ -6,6 +6,7 @@ export default function Game() {
       const [currentMove, setCurrentMove] = useState(0);
       const currentSquares = history[currentMove];
 
+
       function handlePlay(nextSquares) {
             const nextHistory= [...history.slice(0, currentMove + 1), nextSquares];
             // Creates array of all previous moves plus the new move
@@ -18,6 +19,11 @@ export default function Game() {
             setCurrentMove(nextMove);
             //Use modulus to determine whose turn it is
             setXIsNext(nextMove % 2 === 0);
+      }
+
+      function handlePlayersSubmit(players) {
+            setPlayers(players);
+            console.log("Player names submitted: ", players);
       }
 
       const moves = history.map((squares, move) => {
@@ -36,14 +42,16 @@ export default function Game() {
 
       return (
             <div className="game">
-                  {/* <div className="player-input">
-                        <PlayerInput />
-                  </div> */}
+                 
                   <div className="game-board">
                         <Board xIsNext={xIsNext} squares={currentSquares} onPlay={handlePlay} />
                   </div>
-                  <div className="game-info">
+                  <div className="game-info" style={{ marginRight: '50px' }}>
                         <ol>{moves}</ol>
+                  </div>
+                   <div className="player-input">
+                        {/* <PlayerInput players={players} onPlayerNameSubmit={handlePlayersSubmit} /> */}
+                        <PlayerInput  />
                   </div>
             </div>
       )
@@ -54,16 +62,36 @@ export function Square({ value, onSquareClick }) {
       );
 }
 
-// export function PlayerInput(){
-//       return (
-//             <div>
-//                   <label>
-//                         Input Player Name:
-//                         <input type="text" name="name" />
-//                   </label>
-//             </div>
-//       );
-// }
+export function PlayerInput({players, onPlayerNameSubmit}) {
+      // const [playerX, setPlayerX] = useState(players.X) ;
+      // const [playerO, setPlayerO] = useState(players.O) ;
+
+      function handleSubmit() {
+            onPlayerNameSubmit({ X: playerX, O: playerO });
+      }
+
+      return (
+            <>
+            <div>
+                  <label>
+                        Player X Name:
+                        {/* <input type="text" value={playerX} onChange={e => setPlayerX(e.target.value)} /> */}
+                        <input type="text" value={"Test"} />
+                  </label>
+            </div>
+             <div>
+                  <label>
+                        Player OName:
+                        {/* <input type="text" value={playerO} onChange={e => setPlayerO(e.target.value)} /> */}
+                        <input type="text" value={"Test"} />
+                  </label>
+                  
+            </div>
+            <button onClick={handleSubmit}>Submit Names</button>
+            </>
+            
+      );
+}
 
 export function Board({ xIsNext, squares, onPlay }) {
       const winner = calculateWinner(squares);
