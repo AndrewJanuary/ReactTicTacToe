@@ -5,6 +5,8 @@ export default function Game() {
       const [history, setHistory] = useState([Array(9).fill(null)]);
       const [currentMove, setCurrentMove] = useState(0);
       const currentSquares = history[currentMove];
+      const [playerX, setPlayerX] = useState("Player X"); ;
+      const [playerO, setPlayerO] = useState("Player O"); ;
 
 
       function handlePlay(nextSquares) {
@@ -22,7 +24,8 @@ export default function Game() {
       }
 
       function handlePlayersSubmit(players) {
-            setPlayers(players);
+            setPlayerO(players.O);
+            setPlayerX(players.X);
             console.log("Player names submitted: ", players);
       }
 
@@ -44,14 +47,13 @@ export default function Game() {
             <div className="game">
                  
                   <div className="game-board">
-                        <Board xIsNext={xIsNext} squares={currentSquares} onPlay={handlePlay} />
+                        <Board xIsNext={xIsNext} squares={currentSquares} onPlay={handlePlay} playerX={playerX} playerO={playerO}  />
                   </div>
                   <div className="game-info" style={{ marginRight: '50px' }}>
                         <ol>{moves}</ol>
                   </div>
                    <div className="player-input">
-                        {/* <PlayerInput players={players} onPlayerNameSubmit={handlePlayersSubmit} /> */}
-                        <PlayerInput  />
+                        <PlayerInput players={{X: playerX, O: playerO}} onPlayerNameSubmit={handlePlayersSubmit} />
                   </div>
             </div>
       )
@@ -62,7 +64,7 @@ export function Square({ value, onSquareClick }) {
       );
 }
 
-export function PlayerInput() {
+export function PlayerInput({ players, onPlayerNameSubmit }) {
       const [isEditing, setIsEditing] = useState(false);
       const [playerX, setPlayerX] = useState("Player X"); ;
       const [playerO, setPlayerO] = useState("Player O"); ;
@@ -98,19 +100,23 @@ export function PlayerInput() {
                   </label>
                   
             </div>
-            <button type="submit" onClick={() => { setPlayerX(playerX); setPlayerO(playerO); }}> {isEditing ? 'Save ' : 'Edit '}Player Names</button>
+              <button type="submit" onClick={() => handleSubmit()}> {isEditing ? 'Save ' : 'Edit '}Player Names</button>
             </form>
             </>         
       );      
 }
 
-export function Board({ xIsNext, squares, onPlay, playerO }) {
+export function Board({ xIsNext, squares, onPlay, playerX, playerO }) {
       const winner = calculateWinner(squares);
       let status;
       if (winner) {
-            status = "Winner: " + winner;
+            if (winner === 'X') {
+                  status = "Winner: X - " + playerX;
+            } else {
+                  status = "Winner: O - " + playerO;
+            }
       } else {
-            status = "Next player: " + (xIsNext ? "X" : "O");
+            status = "Next player: " + (xIsNext ? "X - " + playerX : "O - " + playerO);
       }
 
       // This function handles a click on a square
@@ -119,7 +125,6 @@ export function Board({ xIsNext, squares, onPlay, playerO }) {
       function handleClick(i) {
 
             if (squares[i] || calculateWinner(squares)) {
-                  // console.log("Square already filled!");
                   return;
             }
 

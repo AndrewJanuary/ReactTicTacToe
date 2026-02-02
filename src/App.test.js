@@ -7,15 +7,14 @@ describe('Game Component', () => {
   describe('Rendering', () => {
     it('renders the game component initial state', () => {
       render(<Game />);
-      // screen.debug();
+
+      //check that 11 buttons are rendered - 9 squares, 1 for game start and 1 for player input
+      expect(screen.getAllByRole('button').length).toBe(11);
 
       //check that the game board info section is rendered
-      expect(screen.getByText('Next player: X')).toBeInTheDocument();
+      expect(screen.getByText('Next player: X - Player X')).toBeInTheDocument();
       expect(screen.getByText('Go to game start')).toBeInTheDocument();
-
-      //check that 10 buttons are rendered - 9 squares + 1 for game start
-      expect(screen.getAllByRole('button').length).toBe(10);
-
+      expect(screen.getByText('Edit Player Names')).toBeInTheDocument();
     });
   });
 
@@ -23,14 +22,14 @@ describe('Game Component', () => {
     it('alternates between X and O players on click', () => {
       render(<Game />);
 
-      expect(screen.getByText('Next player: X')).toBeInTheDocument();
+      expect(screen.getByText('Next player: X - Player X')).toBeInTheDocument();
 
       const buttons = screen.getAllByRole('button');
       fireEvent.click(buttons[0]); // X plays
-      expect(screen.getByText('Next player: O')).toBeInTheDocument();
+      expect(screen.getByText('Next player: O - Player O')).toBeInTheDocument();
 
       fireEvent.click(buttons[1]); // O plays
-      expect(screen.getByText('Next player: X')).toBeInTheDocument();
+      expect(screen.getByText('Next player: X - Player X')).toBeInTheDocument();
     });
 
     it('announces winner when X gets three in a row', () => {
@@ -44,7 +43,7 @@ describe('Game Component', () => {
       fireEvent.click(buttons[2]); // O
       fireEvent.click(buttons[8]);
 
-      expect(screen.getByText('Winner: X')).toBeInTheDocument();
+      expect(screen.getByText('Winner: X - Player X')).toBeInTheDocument();
     });
   });
 });
