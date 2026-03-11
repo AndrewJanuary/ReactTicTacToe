@@ -1,0 +1,87 @@
+default:
+  image: node:latest
+
+stages:          # List of stages for jobs, and their order of execution
+  - build
+  - test
+  - deploy
+  - post-deployment-test
+
+.standard-rules:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'  # Run for all changes to a merge request's source branch
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH       # Run for all changes to the default branch
+
+unit-tests:
+  extends: .standard-rules
+  stage: test 
+  script: 
+    - npm install
+    - echo "Run Jest and RTL tests"
+    - npm run test:ci
+  coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
+  artifacts:
+    paths:
+    - coverage/
+    when: always
+    reports:
+      junit:
+        - junit.xml
+  
+build:
+  extends: .standard-rules
+  stage: build
+  script:
+    - npm install
+    - echo "Building the project"
+    - npm run build
+  artifacts:
+    paths:
+      - build/
+
+deploy-to-production:
+  stage: deploy
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  dependencies:
+    - build
+  script:
+    - echo "Configuring AWS CLI"
+    - aws configure set aws_access_key_id ${AWS_ACCESS_KEY_ID}
+    - aws configure set aws_secret_access_key ${AWS_SECRET_ACCESS_KEY}
+    - aws configure set default.region ${AWS_DEFAULT_REGION}
+    - echo "Uploading build to S3"
+    - aws s3 sync build/ ${S3_BUCKET} --delete
+    - echo "Invalidating CloudFront cache"
+    - aws cloudfront create-invalidation --distribution-id {CLOUDFRONT_DIST}--paths "/*"
+    - echo "Deployment to production environment completed."
+  environment: AWS Prod
+  rules:
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH      # Run for all changes to the default branch only
+
+playwright-tests:
+  stage: post-deployment-test
+  image: mcr.microsoft.com/playwright:v1.58.0-noble
+  script:
+  - npm ci
+  - echo "Run Playwright tests"
+  - PLAYWRIGHT_JUNIT_OUTPUT_NAME=results.xml npx playwright test --reporter=junit
+  artifacts:
+    paths:
+    - playwright-report/
+    when: always
+    reports:
+      junit:
+        - results.xml
+  environment: AWS Prod
+
+  rules:
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH      # Run for all changes to the default branch only
+
+smoke-tests:
+  stage: post-deployment-test
+  script:
+    - echo "Mimic running smoke tests post deployment. Will sleep for 30 seconds"
+    - sleep 30
+  environment: AWS Prod
+  rules:
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH      # Run for all changes to the default branch only

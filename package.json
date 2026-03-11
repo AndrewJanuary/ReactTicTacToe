@@ -6,10 +6,12 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test --env=jsdom",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "test:ci": "npm run test -- --testResultsProcessor=\"jest-junit\" --watchAll=false --ci --coverage"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.11.0",
+    "jest-junit": "^16.0.0",
     "react": "19.2.1",
     "react-dom": "19.2.1",
     "react-scripts": "^5.0.0"

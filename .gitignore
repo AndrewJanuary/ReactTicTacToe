@@ -1,0 +1,10 @@
+node_modules
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+# Ignore UI unit test result files
+/junit.xml

@@ -2,10 +2,12 @@ import { test, expect } from '@playwright/test';
 
 test.describe(('Tic Tac Toe Game'), () => {
     test('initial page state', async ({ page }) => {
-        await page.goto('http://localhost:3000');
+        // await page.goto('http://localhost:3000');
+        await page.goto('https://d1i2gi3rbd2tki.cloudfront.net/');
 
-        await expect(page.getByText('Next player: X')).toBeVisible();
+        await expect(page.getByText('Next player: X - Player X')).toBeVisible();
         await expect(page.getByText('Go to game start')).toBeVisible();
+        await expect(page.getByText('Edit Player Names')).toBeVisible();
 
         // Returns a locator object for all buttons (squares) rather than a the actual DOM elements
         const squares = page.getByTestId('square');
