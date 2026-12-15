@@ -1,10 +1,16 @@
 node_modules
 
+# Build output
+/build
+
 # Playwright
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
-# Ignore UI unit test result files
+/results.xml
+
+# Unit test results and coverage
 /junit.xml
+/coverage
