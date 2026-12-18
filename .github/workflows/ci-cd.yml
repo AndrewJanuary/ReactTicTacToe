@@ -1,0 +1,157 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v5
+        with:
+          name: build
+          path: build/
+          retention-days: 7
+
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run test:ci
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: unit-test-results
+          path: |
+            junit.xml
+            coverage/
+          retention-days: 30
+
+  # Pre-deploy: Playwright against the build, served locally by the webServer in playwright.config.ts.
+  e2e-local:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v5
+        with:
+          name: build
+          path: build/
+      - run: npx playwright install --with-deps
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: e2e-local-results
+          path: |
+            results.xml
+            playwright-report/
+          retention-days: 30
+
+  # Manual check that GitHub can assume the AWS role. Changes nothing in AWS.
+  # Run it from the Actions tab (Run workflow) once this file is on main.
+  aws-check:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Show assumed identity
+        run: aws sts get-caller-identity
+      - name: List the bucket
+        run: aws s3 ls "${{ vars.S3_BUCKET }}" --summarize | tail -n 3
+
+  # Deploys on pushes to main only, and only once the repository variable
+  # DEPLOY_ENABLED is set to true (after aws-check has passed).
+  deploy:
+    needs: [build, unit-tests, e2e-local]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ vars.PROD_URL }}
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    permissions:
+      id-token: write
+      contents: read
+    outputs:
+      prod_url: ${{ vars.PROD_URL }}
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: build
+          path: build/
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Upload build to S3
+        run: aws s3 sync build/ "${{ vars.S3_BUCKET }}" --delete
+      - name: Invalidate CloudFront cache
+        run: |
+          INVALIDATION_ID=$(aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.CLOUDFRONT_DIST }}" \
+            --paths "/*" \
+            --query Invalidation.Id --output text)
+          echo "Waiting for invalidation $INVALIDATION_ID"
+          aws cloudfront wait invalidation-completed \
+            --distribution-id "${{ vars.CLOUDFRONT_DIST }}" \
+            --id "$INVALIDATION_ID"
+
+  # Post-deploy: the same Playwright specs against the live site.
+  e2e-prod:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASE_URL: ${{ needs.deploy.outputs.prod_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: e2e-prod-results
+          path: |
+            results.xml
+            playwright-report/
+          retention-days: 30
