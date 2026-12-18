@@ -52,7 +52,7 @@ deploy-to-production:
     - echo "Uploading build to S3"
     - aws s3 sync build/ ${S3_BUCKET} --delete
     - echo "Invalidating CloudFront cache"
-    - aws cloudfront create-invalidation --distribution-id {CLOUDFRONT_DIST}--paths "/*"
+    - aws cloudfront create-invalidation --distribution-id ${CLOUDFRONT_DIST} --paths "/*"
     - echo "Deployment to production environment completed."
   environment: AWS Prod
   rules:
