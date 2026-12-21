@@ -1,5 +1,12 @@
 # ReactTicTacToe
-Sample React App for experiments and learning
+Sample React App for experiments and learning on the following topics:
+
+- React basics
+- React Testing Library
+- Playwright
+- CI & CD pipelines via GitLab
+- CI & CD pipelines via GitHub Actions
+- AWS S3, IAM and Cloudfront
 
 
 # Status
